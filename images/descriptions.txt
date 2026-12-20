@@ -1,7 +1,3 @@
-# Short descriptions of the photos. They help people using screen readers and help Google understand the pictures.
-# One line per photo:   exact file name | what the photo shows
-# Photos without a line here still work. Lines starting with # are ignored.
-
 PHOTO-2026-12-14-22-17-22.jpg | Backflow assembly connected to a differential pressure test kit with red, blue and yellow hoses
 PHOTO-2026-12-14-22-14-24.jpg | H Pro Plumbing pickup truck with the company sign and phone number
 PHOTO-2026-12-14-22-13-05.jpg | Old tub faucet held in a gloved hand beside the newly installed chrome faucet
