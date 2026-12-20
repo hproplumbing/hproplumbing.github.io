@@ -47,16 +47,6 @@ These are written directly in **`index.html`**. Open it on github.com, click the
 
 In `index.html`, search for `quotes`. Copy one whole `<figure> ... </figure>` block, paste it below the last one, and change the words.
 
-## Turn on the contact form (one time, about 5 minutes)
-
-The form needs a free service to deliver the messages to your email.
-
-1. Go to **formspree.io** and sign up with the email where you want messages to arrive.
-2. Create a new form. Formspree gives you a link that looks like `https://formspree.io/f/abcdwxyz`.
-3. In `index.html`, search for `<form id="contact-form"`. Paste your link between the quotes of `action=""` and commit.
-
-Until you do this, pressing "Get my free quote" opens a ready-to-send text message to your phone number with what the visitor typed (works on phones; on a computer it may do nothing, and the page tells them to call).
-
 ## Publish on GitHub Pages (one time)
 
 On github.com: **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `(root)` → Save.**

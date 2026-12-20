@@ -236,7 +236,8 @@
           </figure>
         </div>
 
-        <!-- To turn the form on: paste your Formspree link between the quotes in action="" (see README.md) -->
+        <!-- Contact form: action="" holds the Google Apps Script web-app link (ends in /exec).
+             Empty = the form opens a text message instead. -->
         <form id="contact-form" class="form" action="" method="POST">
           <h3>Or send me a message</h3>
           <label>Your name
@@ -350,16 +351,22 @@
           window.location.href = 'sms:+16479616766?&body=' + encodeURIComponent(body);
           return;
         }
+        // Send to the Google Apps Script web app. Google does not let the page read
+        // its answer ("no-cors"), so a message counts as sent once it reaches Google.
+        var button = form.querySelector('button');
+        var data = new URLSearchParams(new FormData(form));
+        data.append('page', location.href);
+        button.disabled = true;
         msg.textContent = "Sending…";
-        fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
-          .then(function (r) {
-            if (!r.ok) throw new Error();
+        fetch(form.getAttribute('action'), { method: 'POST', mode: 'no-cors', body: data })
+          .then(function () {
             form.reset();
-            msg.textContent = "Thanks. I'll get back to you shortly.";
+            msg.textContent = "Thanks, your message is on its way. I'll get back to you shortly. For an emergency, call " + phone + ".";
           })
           .catch(function () {
             msg.textContent = "Sorry, that didn't go through. Please call " + phone + ".";
-          });
+          })
+          .then(function () { button.disabled = false; });
       });
     })();
   </script>
