@@ -1,0 +1,12 @@
+.DS_Store
+_site/
+.jekyll-cache/
+# Private notes for Claude Code, not part of the website
+CLAUDE.local.md
+*.pdf
+
+# Local preview setting, not part of the website
+.claude/
+
+# Secrets (never upload)
+.env

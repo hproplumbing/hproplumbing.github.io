@@ -1,0 +1,55 @@
+name: Clean photos and update gallery
+
+# Runs whenever a photo is added to or removed from the images/ folder:
+#   1. removes hidden location data from new photos, rotates them upright, shrinks big ones
+#   2. rewrites the "More from the job site" list in index.html
+#   3. saves the result back to the site
+on:
+  push:
+    branches: [main]
+    paths:
+      - "images/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# If two uploads land close together, handle them one after the other.
+concurrency:
+  group: photos
+  cancel-in-progress: false
+
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    steps:
+      # Always start from the newest version of the site (not the commit that triggered this run),
+      # so back-to-back uploads can't overwrite each other.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the image library
+        run: python -m pip install "pillow>=10"
+
+      - name: Clean photos (remove location data, fix rotation, shrink)
+        run: python scripts/clean-images.py
+
+      - name: Rebuild the gallery list
+        run: python scripts/update-gallery.py
+
+      - name: Save the changes, if there are any
+        run: |
+          if [ -n "$(git status --porcelain -- images index.html)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A -- images index.html
+            git commit -m "Clean photos and update gallery"
+            git push
+          else
+            echo "Nothing to change."
+          fi

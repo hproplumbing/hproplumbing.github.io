@@ -1,0 +1,20 @@
+# Short descriptions of the photos. They help people using screen readers and help Google understand the pictures.
+# One line per photo:   exact file name | what the photo shows
+# Photos without a line here still work. Lines starting with # are ignored.
+
+PHOTO-2026-12-14-22-17-22.jpg | Backflow assembly connected to a differential pressure test kit with red, blue and yellow hoses
+PHOTO-2026-12-14-22-14-24.jpg | H Pro Plumbing pickup truck with the company sign and phone number
+PHOTO-2026-12-14-22-13-05.jpg | Old tub faucet held in a gloved hand beside the newly installed chrome faucet
+PHOTO-2026-12-14-22-12-10.jpg | Old corroded faucet removed from a tiled bathroom sink
+PHOTO-2026-12-14-22-12-10 2.jpg | New chrome single-handle faucet installed on a tiled bathroom sink
+PHOTO-2026-12-14-22-10-35.jpg | New chrome outdoor tap on a brick wall beside the old rusted tap held in a hand
+PHOTO-2026-12-14-22-09-31.jpg | Water heater with copper piping and a brass valve assembly on top
+PHOTO-2026-12-14-22-07-17.jpg | Built-in bathtub with a chrome deck-mounted faucet and hand shower
+PHOTO-2026-12-14-22-07-05.jpg | Wall-hung double vanity with two undermount sinks and chrome faucets
+PHOTO-2026-12-14-22-05-47.jpg | Toilet in a small room with a blue hexagon tile floor
+PHOTO-2026-12-14-22-04-27.jpg | Toilet and vanity sink with the cabinet open to show the drain trap
+PHOTO-2026-12-14-22-04-04.jpg | New toilet and vanity sink on a light tile floor
+PHOTO-2026-12-14-22-03-38.jpg | Kitchen undermount sink with a white faucet and soap dispenser, front view
+PHOTO-2026-12-14-22-03-38 3.jpg | Kitchen undermount sink with a white faucet and soap dispenser, wider view
+PHOTO-2026-12-14-22-03-38 2.jpg | Kitchen undermount sink with a white faucet and soap dispenser, seen from above
+PHOTO-2026-12-14-22-01-39.jpg | Corroded two-handle bathroom faucet before replacement
