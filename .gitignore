@@ -11,5 +11,5 @@ CLAUDE.local.md
 # Secrets (never upload)
 .env
 
-# Contact-form script and setup notes: kept private, not part of the website
-google-form/
+# Private notes and the contact-form script: not part of the website
+private/
