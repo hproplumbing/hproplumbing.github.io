@@ -1,7 +1,8 @@
 name: Clean photos and update gallery
 
 # Runs whenever a photo is added to or removed from the images/ folder:
-#   1. removes hidden location data from new photos, rotates them upright, shrinks big ones
+#   1. removes hidden location data from new photos, rotates them upright, shrinks big ones,
+#      and makes small gallery previews in thumbs/
 #   2. rewrites the "More from the job site" list in index.html
 #   3. saves the result back to the site
 on:
@@ -44,10 +45,10 @@ jobs:
 
       - name: Save the changes, if there are any
         run: |
-          if [ -n "$(git status --porcelain -- images index.html)" ]; then
+          if [ -n "$(git status --porcelain -- images thumbs index.html)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -A -- images index.html
+            git add -A -- images thumbs index.html
             git commit -m "Clean photos and update gallery"
             git push
           else

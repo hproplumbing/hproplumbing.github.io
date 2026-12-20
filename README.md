@@ -70,4 +70,5 @@ Your site address will appear on that page.
 | `index.html` | The page and all its words |
 | `style.css` | How the page looks (you shouldn't need to touch this) |
 | `assets/` | The few photos used in the story at the top of the page |
+| `thumbs/` | Small gallery previews, made automatically from `images/`. Leave it alone. |
 | `scripts/` and `.github/` | The helper that cleans new photos and updates the gallery. Leave these alone. |

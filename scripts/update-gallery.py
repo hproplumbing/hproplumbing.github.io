@@ -18,6 +18,7 @@ import urllib.parse
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 IMAGES = ROOT / "images"
 PAGE = ROOT / "index.html"
+THUMBS = ROOT / "thumbs"
 EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
 START, END = "<!-- PHOTOS:START -->", "<!-- PHOTOS:END -->"
 DESCRIPTIONS = IMAGES / "descriptions.txt"
@@ -60,9 +61,13 @@ def main() -> int:
     tiles = []
     for name in names:
         url = "images/" + urllib.parse.quote(name)
+        # The grid shows the small square preview from thumbs/ (made by clean-images.py);
+        # tapping opens the full photo. Without a preview, the full photo is used.
+        thumb = THUMBS / (name + ".webp")
+        src = "thumbs/" + urllib.parse.quote(thumb.name) if thumb.exists() else url
         tiles.append(
             f'          <a href="{url}" target="_blank" rel="noopener">'
-            f'<img src="{url}" loading="lazy" decoding="async" '
+            f'<img src="{src}" width="480" height="480" loading="lazy" decoding="async" '
             f'alt="{html.escape(alt_text(name, described), quote=True)}"></a>'
         )
     block = START + "\n" + "\n".join(tiles) + ("\n" if tiles else "") + END
